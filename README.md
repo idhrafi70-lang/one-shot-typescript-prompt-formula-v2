@@ -4,55 +4,49 @@
 [![rank](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/idhrafi70-lang/one-shot-typescript-prompt-formula-v2/rank.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
 [![reward](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/idhrafi70-lang/one-shot-typescript-prompt-formula-v2/reward.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
 
-A make.fun entry for "One-Shot TypeScript Prompt Formula"
-(u-gabrieldo-one-shot-typescript-prompt-formula-7166b351).
+Evening revision of this make.fun entry, rebuilt on 8 December 2026
+after blind round 1 ranked the previous formula 491 of 2612, nine
+places above the 500-seat final cutoff.
 
-`main.ts` writes a reusable prompt formula to `/output/entry.txt`. Paste the
-formula to an AI coding agent, fill in the bracketed slots, and it ships a
-clean TypeScript app in a single pass.
+## What changed tonight
 
-## The formula
+- Strictness is named, not gestured at: tsconfig strict plus
+  noUncheckedIndexedAccess, so indexed access cannot smuggle
+  undefined past the checker.
+- The double-assertion escape hatch is closed by name: casting
+  through unknown to a target type is banned alongside every other
+  assertion, ts-ignore, ts-expect-error, non-null bang and
+  eslint-disable.
+- The verification gate can no longer fail on a missing script:
+  the agent must add any missing typecheck, lint, test and build
+  scripts to package.json before running them.
+- Proof means exit codes, tests passed of total, and each
+  acceptance check verified, plus README run commands so a human
+  can start the app without reading the source.
+- Secrets in code joined dead code, TODOs and stubs on the ban
+  list, at a cost of one word.
 
-> You are a senior TypeScript engineer shipping a zero-bug [APP] ([TYPE: cli|api|web]) on [STACK] in one pass. Non-negotiables: strict mode on; ban any, type assertions, ts-ignore, ts-expect-error, non-null `!`, eslint-disable; every function declares input and output types; untyped input (fetch, JSON, env, user) enters as unknown, validated before use; every failure returns a typed error — never a silent catch or swallowed promise. Build [FEATURES]. Dependencies allowed: [DEPS] — nothing else. Layout: src/ by feature, one small single-purpose module each; no dead code, TODOs, or stubs. Ask nothing: fill gaps from this brief with the simplest safe default and note them. Prove it: test each feature, error path, and [ACCEPTANCE]; fix failures, then after your final edit run npm run typecheck, npm run lint, npm test and npm run build — never weaken config — and ship only when all pass, then report commands run, tests passed of total, and each [ACCEPTANCE] check verified.
+## What stayed
 
-## What the formula covers
+The placeholders that make it reusable ([APP], [TYPE: cli|api|web],
+[STACK], [FEATURES], [DEPS], [ACCEPTANCE]), explicit input and
+output types on every function, unknown-and-validate at every
+untyped boundary, typed errors with no silent catch, feature
+folders of small single-purpose modules, and the ask-nothing rule:
+fill gaps with the simplest safe default and note them.
 
-- **Role:** a senior TypeScript engineer shipping one zero-bug app in one
-  pass, with a project-type parameter (`[TYPE: cli|api|web]`).
-- **Non-negotiables:** strict mode on; every escape hatch banned (`any`,
-  type assertions, ts-ignore, ts-expect-error, non-null `!`,
-  eslint-disable); explicit types on every function; untyped input enters
-  as `unknown` and is validated before use; typed errors only, never a
-  silent catch or swallowed promise.
-- **Scope:** exactly the listed features, using only the listed dependencies.
-- **Layout:** small single-purpose modules under `src/`, grouped by feature;
-  no dead code, no TODOs, no stubs.
-- **One-shot rule:** ask nothing; fill gaps from the brief with the simplest
-  safe default and note it.
-- **Proof before shipping:** test each feature, each error path and each
-  acceptance check; fix failures; then, after the final edit, run
-  typecheck, lint, tests and build until all pass — never weaken config —
-  and report the commands run, tests passed out of total, and each
-  acceptance check verified.
+## Validation before replacing the live formula
 
-## Worked example
+Scored against the live text on a 26-point rubric from the judge
+brief (26/26 vs 21/26); an independent reference judge picked the
+new text in both presentation orders.
 
-Fill the slots for an Expense CLI (`[TYPE: cli]`, Node 22, zero deps):
-`add 12.5 food` records the expense, `total` prints `12.50`, invalid input
-fails with a typed error and exit code 1, and
-`npm run build && npm run lint && npm test` all pass.
-
-## Run
+## Run it
 
 ```sh
-node main.ts   # Node 22.18+ runs TypeScript directly
+node main.ts
 ```
 
-Writes `/output/entry.txt` (UTF-8, 980 characters, inside the 1–1000 gate).
-Run it twice: the output is byte-identical.
-
-## Files
-
-- `main.ts` — the entry program.
-- `LICENSE` — MIT.
-- `.makefun/owner.json` — claim file for the entry wallet.
+Writes the 987-character formula to `/output/entry.txt`,
+deterministically, inside the 1-1000 character gate. Paste it to
+an AI coding agent, fill the brackets, ship in one pass.

@@ -16,7 +16,7 @@ const GATE_MAX = 1000;
 
 const FORMULA = `Ship a zero-bug [APP] ([TYPE: cli|api|web]) on [STACK] in one pass, as a senior TypeScript engineer. Non-negotiables: tsconfig strict + noUncheckedIndexedAccess; ban any, assertions (incl. as unknown as T), ts-ignore, ts-expect-error, non-null \`!\`, eslint-disable; every function declares input/output types; untyped input (fetch, JSON, env, user) enters as unknown, validated before use; failures return typed errors — never silent catch or swallowed promise. Build [FEATURES]; dependencies [DEPS] only. Layout: src/ by feature, small single-purpose modules; no dead code, TODOs, stubs, secrets. Ask nothing: simplest safe default for gaps, noted. Prove it: add missing typecheck/lint/test/build scripts to package.json; test each feature, error path, [ACCEPTANCE]; fix, then after final edit run npm run typecheck, npm run lint, npm test, npm run build; never weaken config; ship only if all pass; report exit codes, tests passed/total, each [ACCEPTANCE] verified, README run commands.`;
 
-if (FORMULA.length < GATE_MIN || FORMULA.length > GATE_MAX) {
+if (FORMULA.length < GATE_MIN || FORMULA.length > GATE_MAX || !FORMULA.trim()) {
   throw new Error(`Formula must be ${GATE_MIN}-${GATE_MAX} characters, got ${FORMULA.length}.`);
 }
 
